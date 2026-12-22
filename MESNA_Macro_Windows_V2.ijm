@@ -193,7 +193,7 @@ if(num_Images > 200){ //If number of images is large, run BaSiC only on subset, 
 	print("Image Number > 200 - Running BASIC on Subset of Images!");
 	print("Performing BASIC - Background Correction...");
 	selectImage("Fluorescent_Stack");
-	run("Slice Keeper", "first=1 last="+num_images+" increment=10");
+	run("Slice Keeper", "first=1 last="+num_Images+" increment=10");
 	selectImage("Fluorescent Stack kept stack");
 	run("BaSiC ", "processing_stack=[Fluorescent_Stack kept stack] flat-field=None dark-field=None shading_estimation=[Estimate shading profiles] shading_model=[Estimate flat-field only (ignore dark-field)] setting_regularisationparametes=Manual temporal_drift=Ignore correction_options=[Compute shading only] lambda_flat=4 lambda_dark=0.50");
 	selectImage("Flat-field:Fluorescent_Stack kept stack");
